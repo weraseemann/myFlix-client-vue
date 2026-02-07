@@ -1,0 +1,334 @@
+/* =========================================================
+   NIGHTFLIX DARK THEME — GLOBAL STYLES
+   Angular Design → Vue Application
+========================================================= */
+
+/* ---------- Theme Variables ---------- */
+
+:root {
+  --bg-main: #121212;
+  --bg-card: #1e1e1e;
+  --bg-input: #2c2c2c;
+
+  --border-color: #333;
+
+  --text-main: #e0e0e0;
+  --text-muted: #999;
+  --text-light: #bbb;
+
+  --accent: #ffcc00;
+  --danger: #ff6666;
+  --danger-hover: #ff3333;
+
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Base Layout ---------- */
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--bg-main);
+  color: var(--text-main);
+
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+}
+
+/* Prevent anchor underline */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Main Content Container ---------- */
+
+.container {
+  padding: 20px;
+  margin-top: 90px; /* space for fixed navbar */
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.4;
+}
+
+/* ---------- Card Styling ---------- */
+
+.card {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  box-shadow: var(--shadow);
+
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Inputs ---------- */
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+
+  background-color: var(--bg-input);
+  color: var(--text-main);
+
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  outline: none;
+}
+
+input::placeholder {
+  color: #666;
+}
+
+/* ---------- Labels ---------- */
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-light);
+}
+
+/* ---------- Buttons ---------- */
+
+button,
+.btn {
+  background-color: #222;
+  color: var(--accent);
+
+  border: none;
+  border-radius: 6px;
+
+  padding: 10px 14px;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #444;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Danger buttons (logout / delete) */
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background-color: #444;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  background-color: var(--bg-card);
+  color: var(--text-main);
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .brand {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.navbar .nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Navbar links */
+
+.navbar a,
+.navbar button {
+  background-color: #222;
+  color: var(--accent);
+
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.navbar a:hover,
+.navbar button:hover {
+  background-color: #444;
+}
+
+/* ---------- Search Input ---------- */
+
+.search-input {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  padding: 8px 10px;
+}
+
+/* ---------- Movie Grid ---------- */
+
+.grid {
+  list-style: none;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Movie Card ---------- */
+
+.movie-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Movie poster */
+
+.movie-poster {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Movie content */
+
+.movie-content {
+  padding: 12px;
+}
+
+.movie-title {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.movie-meta {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---------- Heart Favourite Icon ---------- */
+
+.heart {
+  border: none;
+  background: none;
+
+  cursor: pointer;
+  font-size: 22px;
+
+  color: var(--danger);
+
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.heart:hover {
+  color: var(--danger-hover);
+}
+
+.heart:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Welcome Page ---------- */
+
+.main-page {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  padding-top: 120px;
+  text-align: center;
+}
+
+.main-page h1 {
+  font-size: calc(2rem + 2vw);
+  margin-bottom: 2rem;
+}
+
+/* ---------- Button Groups ---------- */
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Profile Favorites Layout ---------- */
+
+.favorite-movies-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ---------- Error Messages ---------- */
+
+.error {
+  color: var(--danger);
+  margin-top: 10px;
+}
+
+/* ---------- Utility ---------- */
+
+.center {
+  text-align: center;
+}
